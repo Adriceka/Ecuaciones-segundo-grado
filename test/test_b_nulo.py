@@ -1,11 +1,12 @@
 from src.raizEcuacionSegundoGrado import raiz_ecuacion_segundo_grado
 import pytest
 
+@pytest.mark.b_nulo
+def test_b_nulo():
+    assert raiz_ecuacion_segundo_grado(1, 0, -1) == (1, -1)
+    assert raiz_ecuacion_segundo_grado(-1, 0, 1) == (1, -1)
 
-@pytest.mark.b_c_nulo
-def test_raiz_nula_unica():
-    assert raiz_ecuacion_segundo_grado(1, 0, 0) == 0
-
-@pytest.mark.b_c_nulo
-def test_raiz_nula_unica_coeficiente_a_nulo():
-    assert raiz_ecuacion_segundo_grado(0, 0, 0) == None
+@pytest.mark.b_nulo
+def test_b_nulo_solucion_imagiaria():
+    assert raiz_ecuacion_segundo_grado(1, 0, 1) is None
+    assert raiz_ecuacion_segundo_grado(-1, 0, -1) is None
